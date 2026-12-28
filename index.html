@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Athmee 🎂💕</title>
+  <!-- Premium & Cute Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-light: #ffe6f0;
+      --pink-soft: #ffb6c1;
+      --pink-hot: #e83e8c;
+      --pink-deep: #c9184a;
+      --white: #ffffff;
+      --purple-accent: #8e44ad;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fff0f6 0%, #ffe6f0 50%, #f8e8ff 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #4a2040;
+      position: relative;
+    }
+
+    /* Floating background hearts & sparkles */
+    .bg-heart {
+      position: absolute;
+      color: rgba(232, 62, 140, 0.16);
+      font-size: 1.5rem;
+      animation: floatUp 10s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(25deg) scale(1.2); opacity: 0; }
+    }
+
+    .app-container {
+      width: 92%;
+      max-width: 480px;
+      min-height: 570px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      box-shadow: 0 18px 40px rgba(232, 62, 140, 0.2), 0 0 0 2px #ffdae9;
+      padding: 26px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .section.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    h1, h2 {
+      font-family: 'Dancing Script', cursive;
+      color: var(--pink-deep);
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 2.35rem; line-height: 1.2; }
+    h2 { font-size: 1.85rem; }
+    p.subtitle {
+      font-size: 0.9rem;
+      color: #7a5068;
+      margin-bottom: 16px;
+    }
+
+    /* 1. Passcode Screen */
+    .key-icon {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ff9ec4, #d63384);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2.4rem;
+      color: white;
+      box-shadow: 0 0 28px rgba(232, 62, 140, 0.5);
+      margin-bottom: 14px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 22px rgba(232, 62, 140, 0.45); }
+      50% { transform: scale(1.08); box-shadow: 0 0 36px rgba(232, 62, 140, 0.7); }
+    }
+
+    .pin-display {
+      display: flex;
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+    .pin-box {
+      width: 46px;
+      height: 52px;
+      background: #d63384;
+      color: white;
+      font-weight: 600;
+      font-size: 1.4rem;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 5px 12px rgba(214, 51, 132, 0.3);
+      transition: 0.25s;
+      transform: scale(1);
+    }
+    .pin-box.empty {
+      background: #f3d1e2;
+      color: transparent;
+      transform: scale(0.95);
+    }
+    .error-shake {
+      animation: shake 0.4s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 220px;
+    }
+    .key {
+      height: 50px;
+      border-radius: 50%;
+      border: 1.5px solid #ffc2d9;
+      background: white;
+      color: #5c2345;
+      font-size: 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 4px 10px rgba(232, 62, 140, 0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .key:active {
+      transform: scale(0.9);
+      background: #ffe0ee;
+    }
+    .key.clear {
+      color: var(--pink-deep);
+      font-size: 0.95rem;
+    }
+
+    /* 2. Birthday Screen */
+    .bday-card {
+      background: linear-gradient(180deg, #fff9fc 0%, #ffeef6 100%);
+      border: 2px dashed #ffb6c1;
+      border-radius: 22px;
+      padding: 22px 16px;
+      width: 100%;
+      margin-bottom: 16px;
+      position: relative;
+      box-shadow: inset 0 0 20px rgba(255, 182, 193, 0.25);
+    }
+    .bday-illustration {
+      font-size: 4.3rem;
+      margin-bottom: 6px;
+      display: inline-block;
+      animation: bdayBounce 1.8s infinite;
+      filter: drop-shadow(0 8px 10px rgba(232, 62, 140, 0.2));
+    }
+    @keyframes bdayBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      margin-top: 12px;
+      position: relative;
+      width: 100%;
+      justify-content: center;
+      min-height: 52px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 25px;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 6px 16px rgba(232, 62, 140, 0.25);
+    }
+    .btn-yes {
+      background: linear-gradient(135deg, #ff6b9d, #d63384);
+      color: white;
+    }
+    .btn-yes:hover { transform: scale(1.05); }
+    .btn-no {
+      background: #f5e6ee;
+      color: #8a4b6e;
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 3. Balloon Pop */
+    .balloon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin: 22px 0;
+      width: 220px;
+    }
+    .balloon {
+      width: 76px;
+      height: 92px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      position: relative;
+      cursor: pointer;
+      margin: 0 auto;
+      transition: transform 0.25s, opacity 0.3s;
+      box-shadow: inset -8px -8px 14px rgba(0,0,0,0.08), 0 8px 15px rgba(0,0,0,0.1);
+      animation: floatBalloon 2.8s ease-in-out infinite alternate;
+    }
+    .balloon:nth-child(2n) { animation-delay: 0.6s; }
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      width: 2px;
+      height: 18px;
+      background: #b5658a;
+      transform: translateX(-50%);
+    }
+    .balloon::before {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #b5658a;
+      transform: translateX(-50%);
+    }
+    @keyframes floatBalloon {
+      0% { transform: translateY(0) rotate(-1deg); }
+      100% { transform: translateY(-10px) rotate(1deg); }
+    }
+    .balloon.popped {
+      transform: scale(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .balloon-msg {
+      min-height: 38px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.45rem;
+      color: var(--pink-deep);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    /* 4. Blow Candle */
+    .cake-wrapper {
+      position: relative;
+      margin: 24px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+    .candle {
+      width: 14px;
+      height: 45px;
+      background: repeating-linear-gradient(45deg, #b02a37, #b02a37 5px, #ffb6c1 5px, #ffb6c1 10px);
+      border-radius: 3px;
+      position: relative;
+    }
+    .flame {
+      width: 16px;
+      height: 24px;
+      background: radial-gradient(circle at 50% 80%, #fff 10%, #ffcc00 50%, #ff6600 100%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: flicker 0.4s infinite alternate;
+      box-shadow: 0 0 18px #ff9900;
+      transition: 0.3s;
+    }
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0);
+      box-shadow: none;
+    }
+    .smoke {
+      position: absolute;
+      top: -42px;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      background: rgba(160, 160, 160, 0.5);
+      border-radius: 50%;
+      filter: blur(4px);
+      pointer-events: none;
+      animation: smokeUp 1.4s ease-out forwards;
+    }
+    @keyframes smokeUp {
+      0% { transform: translate(-50%, 0) scale(0.6); opacity: 0.8; }
+      100% { transform: translate(-50%, -50px) scale(2.2); opacity: 0; }
+    }
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+      100% { transform: translateX(-50%) scale(1.1) rotate(3deg); }
+    }
+    .cake {
+      width: 150px;
+      height: 75px;
+      background: #fff;
+      border-radius: 12px 12px 20px 20px;
+      position: relative;
+      border: 2px solid #f3c4d8;
+      box-shadow: 0 10px 20px rgba(232, 62, 140, 0.15);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .cake::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 28px;
+      background: #5a2a3e;
+      clip-path: polygon(0 0, 100% 0, 100% 55%, 85% 95%, 70% 55%, 55% 95%, 40% 55%, 25% 95%, 10% 55%, 0 90%);
+    }
+    .mic-status {
+      font-size: 0.8rem;
+      color: #96617d;
+      margin-top: 10px;
+    }
+
+    /* 5. Rose Bouquet */
+    .bouquet-box {
+      font-size: 5.8rem;
+      margin: 15px 0;
+      filter: drop-shadow(0 12px 18px rgba(201, 24, 74, 0.25));
+      animation: sway 2.4s infinite alternate ease-in-out;
+    }
+    @keyframes sway {
+      0% { transform: rotate(-5deg) scale(1); }
+      100% { transform: rotate(5deg) scale(1.04); }
+    }
+
+    /* 6. Sweet Moments Gallery */
+    .gallery-card {
+      background: white;
+      padding: 12px 12px 18px;
+      border-radius: 14px;
+      box-shadow: 0 12px 26px rgba(214, 51, 132, 0.22);
+      width: 235px;
+      margin: 12px 0;
+      transform: rotate(-2deg);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .gallery-card.switching {
+      transform: rotate(3deg) scale(0.94);
+      opacity: 0.5;
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .gallery-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.35rem;
+      color: #b02a6b;
+      margin-top: 10px;
+    }
+    .gallery-nav {
+      display: flex;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .nav-btn {
+      background: #ffd6e7;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      color: #9e1f5a;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* 7. Heartfelt Letter Envelope */
+    .envelope {
+      width: 190px;
+      height: 125px;
+      background: #f7b7d2;
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      margin: 18px 0;
+      box-shadow: 0 12px 25px rgba(214, 51, 132, 0.25);
+      transition: 0.4s;
+    }
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 95px solid transparent;
+      border-right: 95px solid transparent;
+      border-top: 70px solid #e88ab6;
+      transform-origin: top;
+      transition: 0.5s ease;
+      z-index: 3;
+    }
+    .envelope.open::before {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .envelope-flap {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 65px;
+      background: #ffe4f0;
+      clip-path: polygon(0 100%, 50% 0, 100% 100%);
+      z-index: 2;
+      border-radius: 0 0 10px 10px;
+    }
+    .letter-paper {
+      width: 100%;
+      background: #fff9fc;
+      border: 2px solid #ffc2d9;
+      border-radius: 16px;
+      padding: 18px 15px;
+      text-align: left;
+      font-size: 0.85rem;
+      line-height: 1.58;
+      color: #4e223b;
+      box-shadow: 0 10px 24px rgba(232, 62, 140, 0.14);
+      margin-top: 8px;
+      max-height: 265px;
+      overflow-y: auto;
+      animation: unfoldLetter 0.5s ease;
+    }
+    @keyframes unfoldLetter {
+      from { opacity: 0; transform: translateY(-12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 8. QR Code Treat Section */
+    .qr-box {
+      margin-top: 16px;
+      background: linear-gradient(180deg, #fff8fb 0%, #ffeaf4 100%);
+      border: 2px solid #ffb6c1;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(232, 62, 140, 0.16);
+      animation: fadeIn 0.6s ease;
+    }
+    .qr-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.55rem;
+      color: var(--pink-deep);
+      font-weight: 700;
+    }
+    .qr-frame {
+      padding: 10px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(214, 51, 132, 0.25), 0 0 0 2px #ff9ec4;
+      animation: qrFloat 2.5s ease-in-out infinite alternate;
+    }
+    .qr-frame img {
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+    @keyframes qrFloat {
+      0% { transform: translateY(0) rotate(-1deg); }
+      100% { transform: translateY(-6px) rotate(1deg); }
+    }
+    .qr-caption {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #8a2459;
+      background: #ffe0ee;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    /* Premium Developer Signature */
+    .dev-badge {
+      margin-top: 16px;
+      padding: 10px 22px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #2b1024 0%, #5a1846 50%, #2b1024 100%);
+      color: #ffe6f0;
+      box-shadow: 0 8px 20px rgba(90, 24, 70, 0.35), 0 0 0 1.5px #ffb6c1 inset;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      animation: glowBadge 2.8s infinite alternate;
+    }
+    .dev-badge span.label {
+      font-size: 0.65rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #ffb6c1;
+      font-family: 'Poppins', sans-serif;
+    }
+    .dev-badge span.name {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.15rem;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 182, 193, 0.8);
+      letter-spacing: 1px;
+    }
+    @keyframes glowBadge {
+      0% { box-shadow: 0 8px 20px rgba(90, 24, 70, 0.3), 0 0 12px rgba(255, 182, 193, 0.3) inset; }
+      100% { box-shadow: 0 8px 25px rgba(232, 62, 140, 0.5), 0 0 20px rgba(255, 182, 193, 0.6) inset; }
+    }
+
+    /* Confetti & Party Popper Canvas */
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    /* Party Popper Banner */
+    .popper-toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      background: linear-gradient(135deg, #ff6b9d, #d63384);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 20px rgba(214, 51, 132, 0.4);
+      z-index: 120;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .popper-toast.show {
+      transform: translateX(-50%) scale(1);
+    }
+
+    @media (max-width: 420px) {
+      .app-container {
+        width: 95%;
+        padding: 18px 14px;
+        min-height: 540px;
+      }
+      h1 { font-size: 1.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti"></canvas>
+  <div class="popper-toast" id="popper-toast">🎉 Party Popper! Yayyy!</div>
+
+  <div class="app-container" id="app">
+
+    <!-- 1. PASSCODE SCREEN -->
+    <div class="section active" id="screen-pin">
+      <div class="key-icon">🔑</div>
+      <h2>ENTER PASSCODE</h2>
+      <p class="subtitle">Something special is waiting for you 💖</p>
+
+      <div class="pin-display" id="pin-display">
+        <div class="pin-box empty" data-index="0"></div>
+        <div class="pin-box empty" data-index="1"></div>
+        <div class="pin-box empty" data-index="2"></div>
+        <div class="pin-box empty" data-index="3"></div>
+      </div>
+
+      <div class="keypad" id="keypad">
+        <button class="key" data-val="1">1</button>
+        <button class="key" data-val="2">2</button>
+        <button class="key" data-val="3">3</button>
+        <button class="key" data-val="4">4</button>
+        <button class="key" data-val="5">5</button>
+        <button class="key" data-val="6">6</button>
+        <button class="key" data-val="7">7</button>
+        <button class="key" data-val="8">8</button>
+        <button class="key" data-val="9">9</button>
+        <button class="key clear" id="clear-pin">C</button>
+        <button class="key" data-val="0">0</button>
+        <button class="key clear" id="back-pin">⌫</button>
+      </div>
+    </div>
+
+    <!-- 2. HAPPY BIRTHDAY SCREEN -->
+    <div class="section" id="screen-bday">
+      <div class="bday-card">
+        <div class="bday-illustration">🧸🎂🐼</div>
+        <h1>Happy Birthday,<br>Athmee</h1>
+        <p class="subtitle" style="margin-bottom:0;">Bestie Special 🎉✨</p>
+      </div>
+      <p style="font-weight: 500; font-size: 0.98rem;">Are you excited for what's next?</p>
+      <div class="btn-row" id="bday-btns">
+        <button class="btn btn-yes" id="btn-yes">Yes</button>
+        <button class="btn btn-no" id="btn-no">No</button>
+      </div>
+    </div>
+
+    <!-- 3. BALLOON POP GAME -->
+    <div class="section" id="screen-balloons">
+      <h2>Pop all 4 balloons</h2>
+      <div class="balloon-grid" id="balloon-grid">
+        <div class="balloon" style="background: radial-gradient(circle at 35% 30%, #a8e6ff, #47b5ff);"></div>
+        <div class="balloon" style="background: radial-gradient(circle at 35% 30%, #f3dcff, #b388eb);"></div>
+        <div class="balloon" style="background: radial-gradient(circle at 35% 30%, #b8ffea, #52d1b8);"></div>
+        <div class="balloon" style="background: radial-gradient(circle at 35% 30%, #d9dcff, #7b8cde);"></div>
+      </div>
+      <div class="balloon-msg" id="balloon-msg"></div>
+      <button class="btn btn-yes" id="balloon-next" style="display:none; margin-top:10px;">Next ➡️</button>
+    </div>
+
+    <!-- 4. BLOW CANDLE SCREEN -->
+    <div class="section" id="screen-candle">
+      <h2>Blow the candle, Athmee</h2>
+      <div class="cake-wrapper" id="cake-wrapper">
+        <div class="candle">
+          <div class="flame" id="flame"></div>
+        </div>
+        <div class="cake"></div>
+      </div>
+      <p class="mic-status" id="mic-status">🎤 Blow into the mic (or tap cake)</p>
+      <button class="btn btn-yes" id="candle-next" style="display:none; margin-top:12px;">Next ➡️</button>
+    </div>
+
+    <!-- 5. ROSE BOUQUET -->
+    <div class="section" id="screen-rose">
+      <h2>Your Rose Bouquet 🌹</h2>
+      <div class="bouquet-box">💐🌹</div>
+      <p class="subtitle">A little bouquet for the sweetest bestie!</p>
+      <button class="btn btn-yes" id="rose-next">Next ➡️</button>
+    </div>
+
+    <!-- 6. SWEET MOMENTS (SWIPE CARDS) -->
+    <div class="section" id="screen-moments">
+      <h2>Some Sweet Moments</h2>
+      <p class="subtitle">(Swipe or use buttons)</p>
+      <div class="gallery-card" id="gallery-card">
+        <img id="gallery-img" src="" alt="Sweet Moment" />
+        <div class="gallery-caption" id="gallery-caption">You're the best</div>
+      </div>
+      <div class="gallery-nav">
+        <button class="nav-btn" id="prev-card">⬅️ Prev</button>
+        <button class="nav-btn" id="next-card">Next ➡️</button>
+      </div>
+      <button class="btn btn-yes" id="moments-next" style="margin-top:14px;">Open Letter 💌</button>
+    </div>
+
+    <!-- 7. MESSAGE FROM MY HEART + QR + SIGNATURE -->
+    <div class="section" id="screen-letter">
+      <h2>A Message From My Heart</h2>
+      <p class="subtitle" id="env-hint">Tap the envelope to open 💌</p>
+
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+      </div>
+
+      <div class="letter-paper" id="letter-paper" style="display:none;">
+        <p><strong>Happy Birthday to my dearest Athmee! ❤️🥹🎂</strong></p>
+        <br />
+        <p>You are not just my best friend, you are one of the most precious people in my life. I'm so lucky to have you by my side. Thank you for being there through my happiness, sadness, silly talks, endless laughs and every little moment. No matter how life changes or how far we go, I hope our friendship remains the same forever. 🫂❤️</p>
+        <br />
+        <p>I may not say it every day, but you mean so much to me. I wish you a lifetime filled with happiness, endless love, success and all the beautiful things your heart deserves. Never lose that beautiful smile of yours. May all your dreams come true. 🥹✨</p>
+        <br />
+        <p>And remember, no matter what happens, you'll always have me. I'll always be cheering for you, supporting you and annoying you forever! 😂❤️</p>
+        <br />
+        <p><strong>Love you endlessly, my girl! Happy Birthday once again, Athmee! 🥺💕♾️</strong></p>
+      </div>
+
+      <!-- QR Treat Box -->
+      <div class="qr-box" id="qr-box" style="display:none;">
+        <div class="qr-title">bwrday chelavv ithil itto 😝</div>
+        <div class="qr-frame">
+          <img src="https://files.catbox.moe/rt5t85.png" alt="Birthday Treat QR" />
+        </div>
+        <div class="qr-caption">Scan cheyyu bestie 💸🎁</div>
+      </div>
+
+      <!-- Premium Signature -->
+      <div class="dev-badge" id="dev-badge" style="display:none;">
+        <span class="label">Crafted With Love By</span>
+        <span class="name">Abdul Jaleel</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ================= FLOATING BACKGROUND HEARTS ================= */
+    for (let i = 0; i < 16; i++) {
+      const h = document.createElement('div');
+      h.className = 'bg-heart';
+      h.innerHTML = ['💖', '🌸', '💕', '✨', '🎈', '🎀'][i % 6];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.animationDuration = (6 + Math.random() * 7) + 's';
+      h.style.animationDelay = Math.random() * 6 + 's';
+      document.body.appendChild(h);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.getElementById('app').scrollTop = 0;
+    }
+
+    /* ================= PARTY POPPER & CONFETTI ENGINE ================= */
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const toast = document.getElementById('popper-toast');
+    function showPopperToast(text = '🎉 Party Popper! Yayyy!') {
+      toast.textContent = text;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function firePartyPopper(side = 'both') {
+      showPopperToast();
+      const colors = ['#ff6b9d', '#d63384', '#ffd6e7', '#ffb6c1', '#b388eb', '#ffd700', '#fff'];
+      const origins = [];
+      if (side === 'left' || side === 'both') origins.push({ x: 30, y: window.innerHeight - 30, angle: -Math.PI / 3 });
+      if (side === 'right' || side === 'both') origins.push({ x: window.innerWidth - 30, y: window.innerHeight - 30, angle: -2 * Math.PI / 3 });
+      origins.push({ x: window.innerWidth / 2, y: window.innerHeight / 2, angle: -Math.PI / 2 });
+
+      origins.forEach(origin => {
+        for (let i = 0; i < 45; i++) {
+          const spread = (Math.random() - 0.5) * 1.4;
+          const speed = 7 + Math.random() * 9;
+          const angle = origin.angle + spread;
+          particles.push({
+            x: origin.x,
+            y: origin.y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: Math.random() * 6 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            shape: Math.random() > 0.4 ? 'rect' : 'circle',
+            life: 100 + Math.random() * 30,
